@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Aman Bhai | ESTD. 2021</title>
+
+<link rel="icon" href="./logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#ffd36a;
+    --red:#ff2346;
+    --black:#080808;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px 15px;
+    overflow-x:hidden;
+}
+
+/* PREMIUM BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 0% 0%,#66001955,transparent 55%),
+    radial-gradient(ellipse at 100% 100%,#8a5b0035,transparent 55%),
+    #050505;
+}
+
+.background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+    linear-gradient(#ffffff04 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff04 1px,transparent 1px);
+    background-size:40px 40px;
+}
+
+#particles-js{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* ANIMATED OUTER BORDER */
+
+.outer-card{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    padding:2px;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 0 60px #ff234625;
+    animation:entrance 0.9s ease;
+}
+
+.outer-card::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:conic-gradient(
+        transparent,
+        #ff2346,
+        #ffd36a,
+        transparent,
+        #ff2346,
+        #ffd36a,
+        transparent
+    );
+    animation:rotate 7s linear infinite;
+}
+
+/* MAIN CARD */
+
+.container{
+    position:relative;
+    background:linear-gradient(
+        150deg,
+        #201015,
+        #0c0c0e 45%,
+        #14110b
+    );
+    border-radius:26px;
+    padding:27px 24px;
+    text-align:center;
+    overflow:hidden;
+}
+
+.top-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:23px;
+    color:var(--gold);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+.top-line::before,
+.top-line::after{
+    content:"";
+    width:30px;
+    height:1px;
+    background:var(--gold);
+}
+
+/* LOGO */
+
+.logo-frame{
+    position:relative;
+    width:140px;
+    height:140px;
+    margin:0 auto 20px;
+    padding:5px;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    background:#111;
+    animation:logoGlow 2.5s infinite alternate;
+}
+
+.logo{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+}
+
+.logo-fallback{
+    display:none;
+    width:100%;
+    height:100%;
+    justify-content:center;
+    align-items:center;
+    color:var(--gold);
+    font-family:'Orbitron',sans-serif;
+    font-size:40px;
+    font-weight:900;
+}
+
+.crown{
+    position:absolute;
+    top:-17px;
+    left:50%;
+    transform:translateX(-50%);
+    color:var(--gold);
+    font-size:27px;
+    filter:drop-shadow(0 0 10px #ffd36a80);
+}
+
+/* BRAND NAME */
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(29px,8vw,42px);
+    font-weight:900;
+    letter-spacing:1px;
+    line-height:1.2;
+    background:linear-gradient(
+        110deg,
+        #ffffff,
+        #ffd36a,
+        #b98125,
+        #fff0ba
+    );
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:textShine 5s linear infinite;
+}
+
+.estd{
+    display:inline-block;
+    margin-top:12px;
+    padding:6px 18px;
+    border:1px solid #ffd36a60;
+    border-radius:5px;
+    background:#ffd36a0c;
+    color:var(--gold);
+    font-family:'Orbitron',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.tagline{
+    margin-top:15px;
+    color:#c6c6c6;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:2px;
+}
+
+.separator{
+    height:1px;
+    margin:22px 0;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #ff234680,
+        #ffd36a80,
+        transparent
+    );
+}
+
+/* CIRCULAR TIMER */
+
+.timer-title{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#c5c5c5;
+    margin-bottom:15px;
+}
+
+.timer-circle{
+    position:relative;
+    width:115px;
+    height:115px;
+    margin:0 auto 22px;
+}
+
+.timer-circle svg{
+    width:100%;
+    height:100%;
+    transform:rotate(-90deg);
+}
+
+.timer-track{
+    fill:none;
+    stroke:#ffffff10;
+    stroke-width:5;
+}
+
+.timer-progress{
+    fill:none;
+    stroke:var(--red);
+    stroke-width:5;
+    stroke-linecap:round;
+    stroke-dasharray:314.159;
+    stroke-dashoffset:0;
+    transition:stroke-dashoffset 0.3s linear;
+    filter:drop-shadow(0 0 5px #ff2346);
+}
+
+.timer-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#timer{
+    font-family:'Orbitron',sans-serif;
+    font-size:31px;
+    font-weight:900;
+    color:white;
+    font-variant-numeric:tabular-nums;
+}
+
+.seconds{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:3px;
+    margin-top:3px;
+}
+
+/* FEATURE CARDS */
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:24px;
+}
+
+.feature{
+    background:#ffffff04;
+    border:1px solid #ffffff12;
+    padding:15px 7px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.feature:hover{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+}
+
+.feature i{
+    color:var(--gold);
+    font-size:22px;
+    margin-bottom:9px;
+}
+
+.feature h3{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+.feature p{
+    color:#a7a7a7;
+    font-size:9px;
+    margin-top:5px;
+}
+
+/* TELEGRAM BUTTON */
+
+.join-btn{
+    position:relative;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:19px 10px;
+    background:linear-gradient(
+        110deg,
+        #ff1744,
+        #a80025,
+        #ff3658
+    );
+    background-size:200% auto;
+    border:1px solid #ff718b;
+    border-radius:13px;
+    color:white;
+    font-size:16px;
+    font-weight:800;
+    text-decoration:none;
+    overflow:hidden;
+    box-shadow:0 0 30px #ff234650;
+    transition:0.3s;
+    animation:buttonShine 4s linear infinite;
+}
+
+.join-btn i{
+    font-size:25px;
+}
+
+.join-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #ffffff45,
+        transparent
+    );
+    transform:skewX(-25deg);
+    animation:sweep 3s infinite;
+}
+
+.join-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 45px #ff234680;
+}
+
+.join-btn:active{
+    transform:scale(0.97);
+}
+
+.join-btn:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:4px;
+}
+
+.join-btn.highlight{
+    animation:buttonGlow 1.5s infinite alternate;
+}
+
+.telegram-note{
+    margin-top:12px;
+    font-size:10px;
+    color:#b5b5b5;
+}
+
+.telegram-note i{
+    color:var(--gold);
+    margin-right:5px;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:23px;
+    padding-top:17px;
+    border-top:1px solid #ffffff12;
+}
+
+.footer-brand{
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.disclaimer{
+    font-size:9px;
+    color:#999;
+    line-height:1.7;
+    margin-top:9px;
+}
+
+.copyright{
+    font-size:9px;
+    color:#999;
+    margin-top:10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes rotate{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes entrance{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(0.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes logoGlow{
+    from{
+        box-shadow:0 0 15px #ffd36a30;
+    }
+    to{
+        box-shadow:0 0 40px #ffd36a70,
+                   0 0 65px #ff234625;
+    }
+}
+
+@keyframes textShine{
+    to{
+        background-position:200% center;
+    }
+}
+
+@keyframes buttonShine{
+    to{
+        background-position:200% center;
+    }
+}
+
+@keyframes sweep{
+    0%{
+        left:-100%;
+    }
+    60%,100%{
+        left:150%;
+    }
+}
+
+@keyframes buttonGlow{
+    from{
+        box-shadow:0 0 20px #ff234640;
+    }
+    to{
+        box-shadow:0 0 45px #ff234690;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:480px){
+
+    body{
+        padding:18px 12px;
+    }
+
+    .container{
+        padding:24px 18px;
+    }
+
+    .logo-frame{
+        width:120px;
+        height:120px;
+    }
+
+    .timer-circle{
+        width:105px;
+        height:105px;
+    }
+
+    .join-btn{
+        font-size:15px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,*::before,*::after{
+        animation:none!important;
+        transition:none!important;
+    }
+
+    #particles-js{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="particles-js"></div>
+
+<div class="outer-card">
+
+<main class="container">
+
+    <div class="top-line">
+        CRICKET COMMUNITY
+    </div>
+
+    <!-- LOGO -->
+
+    <div class="logo-frame">
+
+        <i class="fa-solid fa-crown crown"></i>
+
+        <img src="./logo.png"
+             class="logo"
+             alt="Aman Bhai Logo"
+             onerror="this.style.display='none';document.getElementById('fallback').style.display='flex';">
+
+        <div class="logo-fallback" id="fallback">
+            AB
+        </div>
+
+    </div>
+
+    <!-- BRAND NAME -->
+
+    <h1>AMAN BHAI</h1>
+
+    <div class="estd">
+        ESTD. 2021
+    </div>
+
+    <div class="tagline">
+        CRICKET PREDICTION &amp; ANALYSIS
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- 30 SECOND TIMER -->
+
+    <div class="timer-title" id="timerTitle">
+        COMMUNITY SPOTLIGHT IN
+    </div>
+
+    <div class="timer-circle">
+
+        <svg viewBox="0 0 110 110">
+
+            <circle
+                class="timer-track"
+                cx="55"
+                cy="55"
+                r="50">
+            </circle>
+
+            <circle
+                class="timer-progress"
+                id="timerProgress"
+                cx="55"
+                cy="55"
+                r="50">
+            </circle>
+
+        </svg>
+
+        <div class="timer-content">
+
+            <div id="timer">30</div>
+
+            <div class="seconds">
+                SECONDS
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FEATURES -->
+
+    <div class="features">
+
+        <div class="feature">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>MATCH ANALYSIS</h3>
+            <p>Detailed cricket insights</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>CRICKET LEAGUES</h3>
+            <p>IPL &amp; international</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-chart-simple"></i>
+            <h3>PLAYER STATS</h3>
+            <p>Performance analysis</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>MATCH UPDATES</h3>
+            <p>Cricket news &amp; previews</p>
+        </div>
+
+    </div>
+
+    <!-- TELEGRAM BUTTON -->
+
+    <a href="https://t.me/+H6tznDSKUzE4ZWM1"
+       class="join-btn"
+       id="joinButton"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <i class="fa-brands fa-telegram"></i>
+
+        Join Aman Bhai Vip
+
+    </a>
+
+    <div class="telegram-note">
+        <i class="fa-solid fa-paper-plane"></i>
+        Connect Directly On Telegram
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <div class="footer-brand">
+            AMAN BHAI • ESTD. 2021
+        </div>
+
+        <div class="disclaimer">
+            Cricket analysis for informational and
+            entertainment purposes only.
+            Match outcomes are not guaranteed.
+        </div>
+
+        <div class="copyright">
+            &copy; <span id="year"></span>
+            Aman Bhai. All Rights Reserved.
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+<!-- COUNTDOWN SCRIPT -->
+
+<script>
+
+const duration = 30;
+
+const endTime = Date.now() + duration * 1000;
+
+const timer = document.getElementById("timer");
+
+const progress = document.getElementById("timerProgress");
+
+const timerTitle = document.getElementById("timerTitle");
+
+const joinButton = document.getElementById("joinButton");
+
+const circumference = 2 * Math.PI * 50;
+
+progress.style.strokeDasharray = circumference;
+
+function updateTimer(){
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    timer.textContent =
+        String(remaining).padStart(2,"0");
+
+    progress.style.strokeDashoffset =
+        circumference * (1 - remaining / duration);
+
+    if(remaining === 0){
+
+        clearInterval(countdown);
+
+        timerTitle.textContent =
+            "EXPLORE OUR COMMUNITY";
+
+        joinButton.classList.add("highlight");
+
+        progress.style.stroke = "#ffd36a";
+
+    }
+
+}
+
+const countdown = setInterval(updateTimer,250);
+
+updateTimer();
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+<!-- PARTICLES ANIMATION -->
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+
+if(typeof particlesJS === "function" &&
+   !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+
+    particlesJS("particles-js",{
+
+        particles:{
+
+            number:{
+                value:65,
+                density:{
+                    enable:true,
+                    value_area:800
+                }
+            },
+
+            color:{
+                value:["#ffd36a","#ff2346","#ffffff"]
+            },
+
+            shape:{
+                type:"circle"
+            },
+
+            opacity:{
+                value:0.5,
+                random:true
+            },
+
+            size:{
+                value:3,
+                random:true
+            },
+
+            line_linked:{
+                enable:false
+            },
+
+            move:{
+                enable:true,
+                speed:1.5,
+                direction:"top",
+                random:true,
+                out_mode:"out"
+            }
+
+        },
+
+        interactivity:{
+            events:{
+                onhover:{enable:false},
+                onclick:{enable:false}
+            }
+        },
+
+        retina_detect:true
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
